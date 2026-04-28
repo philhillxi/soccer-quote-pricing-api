@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: soccer-quote-pricing-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: AIRTABLE_API_KEY
+        sync: false
+      - key: AIRTABLE_BASE_ID
+        sync: false
+      - key: AIRTABLE_QUOTES_TABLE
+        value: Quotes
+      - key: AIRTABLE_LINE_ITEMS_TABLE
+        value: Quote Line Items
+      - key: AIRTABLE_CATALOG_TABLE
+        value: Activity Catalog
+      - key: AIRTABLE_OUTPUTS_TABLE
+        value: Quote Outputs
+      - key: API_TOKEN
+        generateValue: true
